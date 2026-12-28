@@ -9,11 +9,11 @@ Flake-based NixOS configuration for a development ThinkPad (nixos-unstable + hom
 | AI coding agents | Claude Code (`claude`), OpenAI Codex CLI (`codex`) |
 | Networking | Tailscale (tailnet trusted in firewall), NetworkManager, OpenSSH (keys only), Avahi/mDNS |
 | Editors | Vim (home-manager config: gruvbox, fzf, fugitive, gitgutter, surround…), Neovim, VS Code |
-| Remote desktop | TigerVNC (`vncviewer`), Remmina (VNC/RDP/SPICE), FreeRDP |
+| Remote desktop | TigerVNC (`vncviewer`), KRDC, Remmina (VNC/RDP/SPICE), FreeRDP |
 | Languages | Python 3 + uv + ruff, Node 22 + pnpm + bun, Go + gopls, Rust (rustup), JDK 21, Zig, C/C++ (gcc, clang-tools, cmake, meson, ninja) |
 | Tooling | git, gh, lazygit, delta, direnv + nix-direnv, nix-ld, gdb, lldb, valgrind, strace, ripgrep, fd, fzf, jq, yq, bat, eza, tmux, btop, just, shellcheck, httpie, kubectl, k9s, terraform |
 | Containers / VMs | Docker (+ compose), libvirt + virt-manager, QEMU |
-| Desktop | GNOME (Wayland), PipeWire, Bluetooth, printing, Firefox, Chromium, Ghostty, Nerd Fonts |
+| Desktop | KDE Plasma 6 (Wayland, SDDM), PipeWire, Bluetooth, printing, Firefox, Chromium, Ghostty, Nerd Fonts |
 | ThinkPad | nixos-hardware ThinkPad profile, fwupd (BIOS updates), thermald, power-profiles-daemon, fingerprint reader, TrackPoint, zram, fstrim |
 
 ## Layout
@@ -22,7 +22,7 @@ Flake-based NixOS configuration for a development ThinkPad (nixos-unstable + hom
 flake.nix                        # inputs + nixosConfigurations.thinkpad
 hosts/thinkpad/default.nix       # boot, locale, user, nix settings
 hosts/thinkpad/hardware-configuration.nix  # PLACEHOLDER: regenerate on the machine
-modules/desktop.nix              # GNOME, audio, fonts, GUI apps, VNC clients
+modules/desktop.nix              # Plasma, audio, fonts, GUI apps, VNC clients
 modules/laptop.nix               # power, firmware, fingerprint, trackpoint
 modules/networking.nix           # Tailscale, SSH, firewall
 modules/development.nix          # Claude Code, Codex, compilers, CLI tools

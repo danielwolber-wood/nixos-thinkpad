@@ -1,16 +1,23 @@
 { pkgs, ... }:
 {
-  # GNOME on Wayland
-  services.xserver.enable = true;
-  services.displayManager.gdm.enable = true;
-  services.desktopManager.gnome.enable = true;
-  services.xserver.xkb.layout = "us";
+  # KDE Plasma 6 on Wayland (SDDM greeter also runs on Wayland)
+  services.desktopManager.plasma6.enable = true;
+  services.displayManager.sddm = {
+    enable = true;
+    wayland.enable = true;
+  };
+  services.displayManager.defaultSession = "plasma";
+  services.xserver.xkb.layout = "us"; # also used by Wayland sessions
 
-  environment.gnome.excludePackages = with pkgs; [
-    gnome-tour
-    epiphany
-    geary
+  environment.plasma6.excludePackages = with pkgs.kdePackages; [
+    elisa
   ];
+
+  # Electron/Chromium apps (VS Code, Obsidian, Chromium) use native Wayland
+  environment.sessionVariables.NIXOS_OZONE_WL = "1";
+
+  # Let GTK apps (Firefox, etc.) follow the Plasma theme
+  programs.dconf.enable = true;
 
   # Audio (PipeWire)
   services.pulseaudio.enable = false;
@@ -43,8 +50,11 @@
     chromium
     ghostty
     vscode
-    gnome-tweaks
-    gnomeExtensions.appindicator
+    kdePackages.kate
+    kdePackages.kcalc
+    kdePackages.krdc # KDE's own VNC/RDP client
+    kdePackages.filelight
+    kdePackages.partitionmanager
     wl-clipboard
     xclip
     obsidian

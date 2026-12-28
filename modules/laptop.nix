@@ -8,7 +8,7 @@
 
   hardware.graphics.enable = true;
 
-  # Power: GNOME integrates with power-profiles-daemon (conflicts with TLP).
+  # Power: Plasma integrates with power-profiles-daemon (conflicts with TLP).
   services.power-profiles-daemon.enable = true;
   services.thermald.enable = true;
   services.upower.enable = true;
